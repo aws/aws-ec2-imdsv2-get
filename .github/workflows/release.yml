@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 env:
   CARGO_TERM_COLOR: always
+permissions:
+  contents: write
+
 jobs:
   build-ubuntu:
     runs-on: ubuntu-latest
