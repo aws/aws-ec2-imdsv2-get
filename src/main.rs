@@ -120,7 +120,10 @@ fn main() -> std::io::Result<()> {
     }
 
     let (status_code, bytes) = request("GET", sub_uri.as_str(), headers)?;
-    if status_code == 404 {
+    if status_code != 200 {
+        if status_code != 404 {
+            eprintln!("imds_get: {} returned HTTP {}", sub_uri, status_code);
+        }
         std::process::exit(1);
     }
 
