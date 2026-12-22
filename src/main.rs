@@ -7,6 +7,7 @@ use std::time::Duration;
 
 const IMDS_URL_V4: &str = "169.254.169.254:80";
 const IMDS_URL_V6: &str = "[fd00:ec2::254]:80";
+const TOKEN_TTL_SECONDS: &str = "60";
 
 fn get_imds_url() -> String {
     let ipv4: SocketAddr = SocketAddr::V4(SocketAddrV4::from_str(IMDS_URL_V4).unwrap());
@@ -82,7 +83,7 @@ fn imdsv2_handle(headers: &mut HashMap<String, String>) -> std::io::Result<()> {
         "latest/api/token",
         HashMap::from([(
             "X-aws-ec2-metadata-token-ttl-seconds".to_string(),
-            "1".to_string(),
+            TOKEN_TTL_SECONDS.to_string(),
         )]),
     )?;
     let token = String::from_utf8(token_bytes).expect("failed to parse imdsv2 token");
